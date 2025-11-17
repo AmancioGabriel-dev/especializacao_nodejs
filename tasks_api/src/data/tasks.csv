@@ -1,0 +1,11 @@
+title,description
+Implementar autenticação JWT,Adicionar sistema de autenticação usando JSON Web Tokens para proteger as rotas da API
+Configurar banco de dados PostgreSQL,Criar estrutura de tabelas e configurar conexão com o banco de dados PostgreSQL
+Criar testes unitários,Desenvolver testes unitários para as funções principais da aplicação usando Jest
+Documentar API com Swagger,Adicionar documentação interativa da API utilizando Swagger/OpenAPI
+Implementar validação de dados,Criar middleware para validar dados de entrada nas requisições
+Configurar CI/CD,Implementar pipeline de integração e deploy contínuo usando GitHub Actions
+Otimizar queries do banco,Analisar e otimizar consultas SQL para melhorar performance da aplicação
+Adicionar logs estruturados,Implementar sistema de logging estruturado para facilitar debugging em produção
+Criar backup automático,Configurar rotina de backup automático do banco de dados
+Implementar rate limiting,Adicionar limitação de requisições para prevenir abuso da API

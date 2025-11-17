@@ -1,0 +1,14 @@
+{
+  "name": "tasks_api",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "Gabriel Amancio",
+  "license": "ISC",
+  "description": "Uma API feita em node puro para fazer o CRUD de tarefas",
+  "dependencies": {
+    "csv-parser": "^3.2.0"
+  }
+}
