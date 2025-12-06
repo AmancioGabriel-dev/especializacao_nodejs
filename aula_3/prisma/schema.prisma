@@ -17,6 +17,7 @@ model User {
     name String
     email String @unique
     password_hash String
+    role Role @default(MEMBER)
     created_at DateTime @default(now())
 
     checkIns CheckIn[]
@@ -51,6 +52,10 @@ model Gym {
   @@map("gyms")
 }
 
+enum Role {
+  ADMIN
+  MEMBER
+}
 // 1-1 
 // 1-N 
 // N-N
