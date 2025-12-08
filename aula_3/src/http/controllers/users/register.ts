@@ -10,7 +10,7 @@ export async function register(req: FastifyRequest, res: FastifyReply) {
         password: z.string().min(6)
     })
 
-    const { name, email, password } = bodySchema.parse(req.body)
+    const { name , email , password } = bodySchema.parse(req.body)
 
     try {
         const registerUseCase = makeRegisterUseCase()

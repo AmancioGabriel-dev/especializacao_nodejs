@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+    api-find-a-friend:
+      image: bitnami/postgresql
+      ports:
+        - 5432:5432
+      environment:
+        - POSTEGRESQL_USERNAME=docker
+        - POSTEGRESQL_PASSWORD=docker
+        - POSTEGRESQL_DATABASE=find-a-friend

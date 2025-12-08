@@ -1,6 +1,7 @@
 import { hash } from "bcryptjs"
 import { UserAlreadyExistsError } from "./errors/user-already-exists-error.js"
 import type { User } from "@prisma/client"
+import type { UsersRepository } from "@/repositories/users-repository.js"
 
 interface RegisterUseCaseRequest {
     name: string
@@ -18,7 +19,7 @@ interface RegisterUseCaseResponse {
     D - Dependency Inversion Principle
 */
 export class RegisterUseCase {
-    constructor(private usersRepository: any) {}
+    constructor(private usersRepository: UsersRepository) {}
 
     async execute({name , email , password}: RegisterUseCaseRequest): Promise<RegisterUseCaseResponse> {
         const userWithSameEmail = await this.usersRepository.findByEmail(email)

@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Age {
+  young 
+  adult
+  old
+}
+
+enum Size {
+  small 
+  medium
+  big
+}
+
+enum EnergyLevel {
+  low
+  medium
+  high
+}
+
+enum IndenpendenceLevel {
+  low
+  medium
+  high
+}
+
+enum Environment {
+  small
+  medium
+  large
+}
+
+enum Animal {
+  dog
+  cat
+}
+
+model Org {
+  id String @id @default(uuid())
+  name String // nome da organização
+  author_name String // nome do dono da organização
+  email String @unique
+  hash_password String
+  whatsapp String
+  cep String
+  state String
+  city String
+  neighborhood String
+  street String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  pet Pet[]
+  @@map("orgs")
+}
+
+model Pet {
+  id String @id @default(uuid())
+  org Org @relation(fields: [org_id] , references: [id])
+  org_id String
+  name String
+  description String?
+  age Age
+  size Size
+  energyLevel EnergyLevel @map("energy_level")
+  independenceLevel IndenpendenceLevel @map("independece_level")
+  environment Environment
+  type Animal
+  isAdopted Boolean @default(false) @map("is_adopted")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  @@map("pets")
+}
